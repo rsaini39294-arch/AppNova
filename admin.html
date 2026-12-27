@@ -1,19 +1,128 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AppNova Admin</title><link rel="stylesheet" href="styles.css"></head>
-<body class="admin-body"><header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">A</span> AppNova Admin</a><a href="index.html">View website</a></header>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AppNova Admin</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="admin-body">
+
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">A</span> AppNova Admin
+  </a>
+  <a href="index.html">View website</a>
+</header>
+
 <main class="admin-wrap">
-<section class="admin-card" id="loginPanel"><p class="eyebrow">RESTRICTED ACCESS</p><h1>Admin login</h1><p class="muted">Sign in with the admin account configured in Supabase.</p>
-<form id="loginForm"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button class="download-btn" type="submit">Log in</button></form><p class="status" id="loginStatus"></p></section>
-<section class="admin-card hidden" id="dashboard"><div class="dashboard-head"><div><p class="eyebrow">CONTROL PANEL</p><h1>Website settings</h1><p class="muted" id="signedInAs"></p></div><button class="secondary" id="logoutButton" type="button">Log out</button></div>
-<form id="settingsForm" class="settings-grid">
-<label>App name<input id="f_name" required></label><label>Tagline<input id="f_tagline"></label>
-<label>Developer name<input id="f_developer"></label><label>Contact email<input id="f_email" type="email"></label>
-<label>Version<input id="f_version" placeholder="1.0.1"></label><label>Updated date<input id="f_updated" type="date"></label>
-<label class="wide">App description<textarea id="f_description" rows="4"></textarea></label>
-<label class="wide">Features (one per line)<textarea id="f_features" rows="4"></textarea></label>
-<label>Release title<input id="f_releaseTitle"></label><label class="wide">Release notes<textarea id="f_releaseNotes" rows="3"></textarea></label>
-<div class="wide upload-box"><h3>Upload new APK</h3><input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive"><p class="muted">Uploading a new APK replaces the download link shown on the public website. Keep the same Android package name and signing key for in-place updates.</p></div>
-<div class="wide upload-box"><h3>Add screenshots</h3><input id="imageFiles" type="file" accept="image/*" multiple><div id="currentScreenshots" class="current-shots"></div><p class="muted">New uploads are added to the screenshot gallery.</p></div>
-<div class="wide actions"><button class="download-btn" type="submit">Save and publish changes</button><span class="status" id="saveStatus"></span></div>
-</form></section></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="admin.js"></script></body></html>
+
+<section class="admin-card" id="loginPanel">
+  <p class="eyebrow">RESTRICTED ACCESS</p>
+  <h1>Admin login</h1>
+  <p class="muted">Sign in with the admin account configured in Supabase.</p>
+
+  <form id="loginForm">
+    <label>Email
+      <input id="email" type="email" autocomplete="username" required>
+    </label>
+    <label>Password
+      <input id="password" type="password" autocomplete="current-password" required>
+    </label>
+    <button class="download-btn" type="submit">Log in</button>
+  </form>
+  <p class="status" id="loginStatus"></p>
+</section>
+
+<section class="admin-card hidden" id="dashboard">
+
+  <div class="dashboard-head">
+    <div>
+      <p class="eyebrow">CONTROL PANEL</p>
+      <h1>Website settings</h1>
+      <p class="muted" id="signedInAs"></p>
+    </div>
+    <button class="secondary" id="logoutButton" type="button">Log out</button>
+  </div>
+
+  <form id="settingsForm" class="settings-grid">
+
+    <label>App name
+      <input id="f_name" required>
+    </label>
+
+    <label>Tagline
+      <input id="f_tagline">
+    </label>
+
+    <label>Developer name
+      <input id="f_developer">
+    </label>
+
+    <label>Contact email
+      <input id="f_email" type="email">
+    </label>
+
+    <label>Version
+      <input id="f_version" placeholder="1.0.1">
+    </label>
+
+    <label>Updated date
+      <input id="f_updated" type="date">
+    </label>
+
+    <label class="wide">App description
+      <textarea id="f_description" rows="4"></textarea>
+    </label>
+
+    <label class="wide">Features (one per line)
+      <textarea id="f_features" rows="4"></textarea>
+    </label>
+
+    <label>Release title
+      <input id="f_releaseTitle">
+    </label>
+
+    <label class="wide">Release notes
+      <textarea id="f_releaseNotes" rows="3"></textarea>
+    </label>
+
+    <div class="wide upload-box">
+      <h3>App Icon</h3>
+      <div id="currentAppIcon" style="margin:12px 0;">
+        No app icon uploaded yet.
+      </div>
+      <input id="iconFile" type="file" accept="image/png,image/jpeg,image/webp">
+      <p class="muted">Upload a square PNG, JPG or WebP app icon. Maximum size: 5 MB.</p>
+    </div>
+
+    <div class="wide upload-box">
+      <h3>Upload new APK</h3>
+      <input id="apkFile" type="file" accept=".apk,application/vnd.android.package-archive">
+      <p class="muted">Uploading a new APK replaces the download link shown on the public website. Keep the same Android package name and signing key for in-place updates.</p>
+    </div>
+
+    <div class="wide upload-box">
+      <h3>Add screenshots</h3>
+      <input id="imageFiles" type="file" accept="image/*" multiple>
+      <div id="currentScreenshots" class="current-shots"></div>
+      <p class="muted">New uploads are added to the screenshot gallery.</p>
+    </div>
+
+    <div class="wide actions">
+      <button class="download-btn" type="submit">Save and publish changes</button>
+      <span class="status" id="saveStatus"></span>
+    </div>
+
+  </form>
+</section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>
